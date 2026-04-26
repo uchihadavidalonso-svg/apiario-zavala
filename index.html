@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apiario Zavala | Miel 100% Pura de Abeja</title>
+  <meta name="description" content="Miel 100% natural cosechada en Xochitlán, Puebla. Envíos locales. Directo del panal a tu mesa.">
+
+  <link rel="preload" as="image" href="imagenes/miel1.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --dorado: #c9a227;
+      --dorado-hover: #a88720;
+      --oscuro: #2d2016;
+      --crema: #fefdf9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: var(--crema); color: var(--oscuro); overflow-x: hidden; }
+
+ .loader {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: var(--crema); display: flex; align-items: center; justify-content: center;
+      z-index: 10000; transition: opacity 0.4s, visibility 0.4s;
+    }
+ .loader.hide { opacity: 0; visibility: hidden; }
+ .honey-loader { font-size: 60px; animation: goteo 1.2s ease-in-out infinite; }
+    @keyframes goteo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(15px); }
+    }
+
+    nav {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:15px 5%; background:rgba(255,255,255,0.98);
+      border-bottom:1px solid #f0e6d2; position:sticky; top:0; z-index:100;
+      transition: 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 15px rgba(0,0,0,0.08); padding: 12px 5%; }
+    nav h2 { font-family:'Playfair Display', serif; font-size:28px; color:var(--dorado); font-weight:900; }
+    nav a { margin-left:25px; text-decoration:none; color:#5a4a3a; font-weight:400; transition:0.3s; position: relative; }
+    nav a::after {
+      content: ''; position: absolute; bottom: -5px; left: 0;
+      width: 0; height: 2px; background: var(--dorado); transition: width 0.3s;
+    }
+    nav a:hover::after { width: 100%; }
+
+.hero {
+      height:85vh;
+      background:linear-gradient(135deg, rgba(45,32,22,0.6), rgba(201,162,39,0.2)), url('imagenes/miel6.jpeg') center/cover no-repeat;
+      display:flex; align-items:center; justify-content:center; text-align:center; color:white; position:relative; overflow:hidden;
+    }
+.hero-content { position:relative; z-index:5; max-width: 800px; padding: 0 20px; }
+.hero-content h1 {
+      font-family:'Playfair Display', serif; font-size:64px; margin:0 0 20px 0; line-height:1.1;
+      animation: fadeUp 0.8s ease-out;
+    }
+.hero-content p { font-size:20px; font-weight:300; margin:0 0 40px 0; animation: fadeUp 0.8s ease-out 0.15s both; }
+.cta-btn {
+      padding:16px 40px; border-radius:50px; border:2px solid white;
+      background:transparent; color:white; font-size:16px; font-weight:700; cursor:pointer; transition:0.3s;
+      text-transform: uppercase; letter-spacing: 1px;
+      animation: fadeUp 0.8s ease-out 0.3s both;
+    }
+.cta-btn:hover { background:white; color:var(--dorado); transform: translateY(-2px); box-shadow:0 10px 25px rgba(255,255,255,0.3); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+.abeja {
+      position: absolute; font-size: 22px; opacity: 0.5; z-index: 2;
+      pointer-events: none; animation: volar 25s infinite linear;
+      top: 40%; left: -50px;
+    }
+    @keyframes volar {
+      0% { transform: translateX(0) translateY(0); }
+      100% { transform: translateX(110vw) translateY(-20px); }
+    }
+
+.stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px; padding: 50px 5%;
+      background: linear-gradient(135deg, var(--dorado), var(--dorado-hover));
+      color: white; text-align: center;
+    }
+.stat-num { font-size: 42px; font-weight: 700; font-family: 'Playfair Display', serif; }
+.stat-label { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.9; }
+
+.beneficios { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:30px; padding:70px 5%; background:#fff; }
+.beneficio {
+      padding:35px 25px; transition:0.3s; text-align:center;
+      border: 1px solid #f0e6d2; border-radius: 15px;
+    }
+.beneficio:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(201,162,39,0.12); }
+.beneficio-icon {
+      font-size:45px; margin-bottom:15px; display:inline-block;
+      animation: flotar 4s ease-in-out infinite;
+    }
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+.beneficio h3 { color:var(--dorado); margin:12px 0; font-size:19px; font-weight:700; }
+
+.titulo-seccion { text-align:center; padding:70px 5% 35px; }
+.titulo-seccion h2 {
+      font-family:'Playfair Display', serif; font-size:42px; color:var(--oscuro); margin:0;
+      position: relative; display: inline-block;
+    }
+.titulo-seccion h2::after {
+      content: ''; position: absolute; bottom: -10px; left: 50%;
+      transform: translateX(-50%); width: 70px; height: 3px; background: var(--dorado);
+    }
+.titulo-seccion p { color:#7a6a5a; margin-top:18px; font-size: 17px; }
+
+.container { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:35px; padding:35px 5% 70px; }
+
+.producto {
+      background:white; border-radius:20px; overflow:hidden; transition:0.4s; cursor:pointer;
+      border:1px solid #f0e6d2; position:relative;
+    }
+.producto:hover {
+      transform: translateY(-10px);
+      box-shadow:0 20px 50px rgba(201,162,39,0.25);
+    }
+
+.badge {
+      position:absolute; top:18px; left:18px; background:var(--dorado);
+      color:white; padding:6px 14px; border-radius:20px; font-size:11px; font-weight:700; z-index:2;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      animation: pulso 3s infinite;
+    }
+    @keyframes pulso {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+.producto img { width:100%; height:330px; object-fit:cover; transition:0.5s; }
+.producto:hover img { transform:scale(1.08); }
+
+.info { padding:25px; text-align:center; }
+.info h3 { margin:0 0 8px 0; font-size:20px; font-weight:700; }
+.descripcion { color:#7a6a5a; font-size:14px; margin:0 0 12px 0; min-height:35px; }
+.precio { font-size:26px; margin:18px 0; color:var(--dorado); font-weight:700; font-family: 'Playfair Display', serif; }
+
+    button {
+      padding:13px 32px; border-radius:30px; border:none;
+      background:var(--dorado); color:white; cursor:pointer; font-weight:700; font-size:14px; transition:0.3s;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    button:hover { background:var(--dorado-hover); transform:scale(1.05); }
+
+.testimonios { padding: 70px 5%; background: #fff; }
+.testimonio-card {
+      background: #fefdf9; padding: 35px; border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+      border-left: 3px solid var(--dorado); margin-bottom: 25px;
+      transition: 0.3s;
+    }
+.testimonio-card:hover { transform: translateX(8px); }
+.estrellas { color: var(--dorado); font-size: 18px; margin-bottom: 12px; }
+
+.whatsapp-float {
+      position: fixed; bottom: 25px; right: 25px;
+      background: #25D366; color: white;
+      width: 60px; height: 60px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; box-shadow: 0 6px 20px rgba(37,211,102,0.5);
+      cursor: pointer; z-index: 99; transition: 0.3s;
+      animation: bounce 3s infinite;
+    }
+.whatsapp-float:hover { transform: scale(1.1); }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    footer {
+      text-align:center; padding:50px 5%; background:var(--oscuro);
+      color:#f0e6d2; position:relative;
+    }
+    footer h3 { font-family:'Playfair Display', serif; color:var(--dorado); margin:0 0 15px 0; font-size: 28px; }
+
+.modal { display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.95); justify-content:center; align-items:center; }
+.zoom-container { position: relative; overflow: hidden; border-radius: 10px; }
+.zoom-container img { max-width:90vw; max-height:85vh; transition: transform 0.2s ease; }
+.close { position:absolute; top:20px; right:30px; color:white; font-size:45px; cursor:pointer; z-index:10; font-weight:300; transition: 0.3s; }
+.close:hover { color: var(--dorado); transform: rotate(90deg); }
+
+    @media (max-width: 768px) {
+ .hero-content h1 { font-size:38px; }
+      nav { padding:12px 4%; }
+      nav a { margin-left:12px; font-size:13px; }
+ .abeja { display: none; }
+ .stats { grid-template-columns: 1fr 1fr; gap: 25px; }
+ .whatsapp-float { width: 55px; height: 55px; font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="honey-loader">🍯</div>
+</div>
+
+<nav id="navbar">
+  <h2>APIARIO ZAVALA</h2>
+  <div>
+    <a href="#productos">Productos</a>
+    <a href="#testimonios">Testimonios</a>
+    <a href="#beneficios">Nosotros</a>
+    <a href="https://wa.me/522492259294">Contacto</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="abeja">🐝</div>
+
+  <div class="hero-content">
+    <h1>Miel Pura de Abeja</h1>
+    <p>Cosechada artesanalmente en Xochitlán, Puebla</p>
+    <button class="cta-btn" onclick="document.getElementById('productos').scrollIntoView({behavior:'smooth'})">Ver Productos</button>
+  </div>
+</div>
+
+<div class="stats">
+  <div>
+    <div class="stat-num" data-target="300">0</div>
+    <div class="stat-label">Clientes Felices</div>
+  </div>
+  <div>
+    <div class="stat-num" data-target="3">0</div>
+    <div class="stat-label">Años de Experiencia</div>
+  </div>
+  <div>
+    <div class="stat-num" data-target="100">0</div>
+    <div class="stat-label">% Natural</div>
+  </div>
+  <div>
+    <div class="stat-num" data-target="24">0</div>
+    <div class="stat-label">Horas de Atención</div>
+  </div>
+</div>
+
+<div class="beneficios" id="beneficios">
+  <div class="beneficio">
+    <div class="beneficio-icon">🍯</div>
+    <h3>100% Natural</h3>
+    <p>Sin conservadores ni aditivos. Pura como la naturaleza la creó.</p>
+  </div>
+  <div class="beneficio">
+    <div class="beneficio-icon">🐝</div>
+    <h3>Cosecha Artesanal</h3>
+    <p>Directo del panal a tu mesa con técnicas tradicionales.</p>
+  </div>
+  <div class="beneficio">
+    <div class="beneficio-icon">🚚</div>
+    <h3>Envíos Express</h3>
+    <p>Entrega en Puebla y alrededores en menos de 48h.</p>
+  </div>
+</div>
+
+<div class="titulo-seccion" id="productos">
+  <h2>Nuestros Productos Premium</h2>
+  <p>Calidad certificada, sabor inigualable</p>
+</div>
+
+<div class="container">
+  <div class="producto" onclick="verImagen('imagenes/miel1.jpeg')">
+    <span class="badge">Más Vendido</span>
+    <img src="imagenes/miel1.jpeg" loading="lazy" alt="Miel Pura 500ml">
+    <div class="info">
+      <h3>Miel Pura 500ml</h3>
+      <p class="descripcion">Frasco de vidrio premium. Ideal para uso diario.</p>
+      <p class="precio">$120 MXN</p>
+      <button onclick="comprar('Miel Pura 500ml - $120'); event.stopPropagation();">Comprar Ahora</button>
+    </div>
+  </div>
+
+  <div class="producto" onclick="verImagen('imagenes/miel2.jpeg')">
+    <img src="imagenes/miel2.jpeg" loading="lazy" alt="Miel Pura 1 Litro">
+    <div class="info">
+      <h3>Miel Pura 1 Litro</h3>
+      <p class="descripcion">Presentación familiar. Ahorra 15% vs 500ml.</p>
+      <p class="precio">$220 MXN</p>
+      <button onclick="comprar('Miel Pura 1 Litro - $220'); event.stopPropagation();">Comprar Ahora</button>
+    </div>
+  </div>
+
+  <div class="producto" onclick="verImagen('imagenes/miel3.jpeg')">
+    <span class="badge">Premium</span>
+    <img src="imagenes/miel3.jpeg" loading="lazy" alt="Panal con Miel Virgen">
+    <div class="info">
+      <h3>Panal con Miel Virgen</h3>
+      <p class="descripcion">Panal natural completo. Experiencia gourmet única.</p>
+      <p class="precio">$280 MXN</p>
+      <button onclick="comprar('Panal con Miel - $280'); event.stopPropagation();">Comprar Ahora</button>
+    </div>
+  </div>
+</div>
+
+<div class="testimonios" id="testimonios">
+  <div class="titulo-seccion">
+    <h2>Lo Que Dicen Nuestros Clientes</h2>
+    <p>Más de 300 familias confían en nosotros</p>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto; padding: 0 20px;">
+    <div class="testimonio-card">
+      <div class="estrellas">⭐⭐⭐⭐⭐</div>
+      <p style="font-style: italic; margin-bottom: 12px;">"La mejor miel que he probado. Se nota que es 100% natural."</p>
+      <p style="font-weight: 600; color: var(--dorado);">— María González, Puebla</p>
+    </div>
+    <div class="testimonio-card">
+      <div class="estrellas">⭐⭐⭐⭐⭐</div>
+      <p style="font-style: italic; margin-bottom: 12px;">"Excelente atención y entrega súper rápida. El panal con miel es increíble."</p>
+      <p style="font-weight: 600; color: var(--dorado);">— Carlos Ramírez, Xochitlán</p>
+    </div>
+  </div>
+</div>
+
+<a href="https://wa.me/522492259294" class="whatsapp-float" target="_blank">💬</a>
+
+<div class="modal" id="modal" onclick="cerrarModal()">
+  <span class="close">&times;</span>
+  <div class="zoom-container" onmousemove="zoom(event)" onmouseleave="resetZoom()">
+    <img id="imagenGrande">
+  </div>
+</div>
+
+<footer>
+  <h3>Apiario Zavala</h3>
+  <p style="font-size: 17px; margin: 15px 0;">Miel 100% Natural | Xochitlán, Puebla</p>
+  <p style="margin-top: 25px; font-size:13px; opacity:0.7;">© 2026 Todos los derechos reservados</p>
+</footer>
+
+<script>
+// LOADER OPTIMIZADO
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+  }, 1200);
+});
+
+// NAVBAR SCROLL
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 50) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// CONTADOR ANIMADO
+const contadores = document.querySelectorAll('.stat-num');
+let contadorEjecutado = false;
+const observerContador = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting &&!contadorEjecutado) {
+      contadorEjecutado = true;
+      contadores.forEach(counter => {
+        const target = parseInt(counter.dataset.target);
+        let count = 0;
+        const increment = target / 50;
+        const updateCount = () => {
+          if (count < target) {
+            count += increment;
+            counter.textContent = Math.ceil(count);
+            requestAnimationFrame(updateCount);
+          } else {
+            counter.textContent = target;
+          }
+        };
+        updateCount();
+      });
+    }
+  });
+});
+if (contadores.length) observerContador.observe(contadores[0]);
+
+function comprar(producto) {
+  let numero = "522492259294";
+  let mensaje = `Hola, me interesa comprar: ${producto}`;
+  let url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+  window.open(url, '_blank');
+}
+
+function verImagen(src) {
+  document.getElementById('modal').style.display = 'flex';
+  document.getElementById('imagenGrande').src = src;
+}
+
+function cerrarModal() {
+  document.getElementById('modal').style.display = 'none';
+}
+
+function zoom(e) {
+  const img = document.getElementById('imagenGrande');
+  const rect = img.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / rect.width * 100;
+  const y = (e.clientY - rect.top) / rect.height * 100;
+  img.style.transformOrigin = x + "% " + y + "%";
+  img.style.transform = "scale(2)";
+}
+
+function resetZoom() {
+  document.getElementById('imagenGrande').style.transform = "scale(1)";
+}
+</script>
+
+</body>
+</html>
